@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Casual Creatives · Meta Ads Tracking Audit & 90-Day Blueprint</title>
+<meta name="description" content="A specific audit of Casual Creatives' Meta Ads tracking gap, and the 90-day plan to fix attribution and scale." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#08090C;
+    --panel:#0E1015;
+    --panel-2:#12141B;
+    --panel-3:#171A22;
+    --line:rgba(255,255,255,.08);
+    --line-2:rgba(255,255,255,.14);
+    --text:#F2F3F6;
+    --muted:#98A0AE;
+    --faint:#626B7A;
+    --lime:#D7FF3E;
+    --lime-2:#B9EE2C;
+    --lime-dim:rgba(215,255,62,.12);
+    --red:#FF6363;
+    --red-dim:rgba(255,99,99,.11);
+    --amber:#FFC24B;
+    --amber-dim:rgba(255,194,75,.11);
+    --frame:1220px;
+    --pad-x:clamp(20px,4vw,52px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative;
+  }
+  /* subtle grain + glow */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(680px 420px at 78% -8%,rgba(215,255,62,.10),transparent 62%),
+      radial-gradient(560px 380px at 0% 8%,rgba(90,110,255,.06),transparent 60%);
+  }
+  .grain{
+    position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .mono{font-family:'JetBrains Mono',monospace}
+  a{color:inherit;text-decoration:none}
+
+  /* ---------- nav ---------- */
+  nav{position:sticky;top:0;z-index:40;background:rgba(8,9,12,.7);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  .nav-in{max-width:var(--frame);margin:0 auto;padding:0 var(--pad-x);height:56px;display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:13.5px;letter-spacing:-.01em}
+  .brand .dot{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
+  .brand .div{color:var(--faint);font-weight:400}
+  .brand .tag{color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:12px}
+  .nav-meta{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--faint)}
+  .nav-meta b{color:var(--muted);font-weight:500}
+  @media(max-width:640px){.nav-meta{display:none}}
+
+  /* ---------- framed grid ---------- */
+  .frame{max-width:var(--frame);margin:0 auto;position:relative;z-index:1;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+  section{padding:56px var(--pad-x);border-bottom:1px solid var(--line);position:relative}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:26px}
+  .idx{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--lime);letter-spacing:.05em;padding-top:4px}
+  .sec-head h2{font-size:clamp(22px,2.9vw,32px);font-weight:700;letter-spacing:-.03em;line-height:1.06}
+  .sec-head .lead{color:var(--muted);font-size:15px;max-width:66ch;margin-top:8px;line-height:1.5}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--lime);font-weight:500}
+
+  /* ---------- HERO (compact bento) ---------- */
+  .hero{padding-top:46px;padding-bottom:46px}
+  .hero-grid{display:grid;grid-template-columns:1.55fr .95fr;gap:26px;align-items:stretch}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:20px}}
+  .hero-l{display:flex;flex-direction:column;justify-content:center}
+  .hero h1{font-size:clamp(30px,4.4vw,46px);font-weight:800;letter-spacing:-.035em;line-height:1.02;margin-top:16px;max-width:16ch}
+  .hero h1 em{font-style:normal;color:var(--lime)}
+  .hero .sub{color:var(--muted);font-size:clamp(14px,1.5vw,16px);margin-top:16px;max-width:60ch;line-height:1.55}
+  .hero .sub b{color:var(--text);font-weight:600}
+  /* stat bento */
+  .bento{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .bento .cell{background:var(--panel);padding:20px 20px;display:flex;flex-direction:column;justify-content:center;min-height:104px}
+  .bento .cell .n{font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1}
+  .bento .cell .n.red{color:var(--red)}
+  .bento .cell .n.amb{color:var(--amber)}
+  .bento .cell .l{color:var(--muted);font-size:12.5px;margin-top:9px;line-height:1.35}
+  .bento .cap{grid-column:1/-1;background:var(--panel-2);padding:11px 20px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--faint);display:flex;align-items:center;gap:8px}
+  .bento .cap .g{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px var(--lime)}
+
+  /* ---------- funnel / leak ---------- */
+  .pipe{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:stretch;gap:0}
+  .stg{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px 17px;transition:.25s}
+  .stg:hover{border-color:var(--line-2);transform:translateY(-2px)}
+  .stg.bad{border-color:rgba(255,99,99,.32);background:linear-gradient(180deg,rgba(255,99,99,.05),var(--panel))}
+  .stg .k{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+  .stg .t{font-weight:600;font-size:15.5px;margin-top:7px}
+  .stg .d{color:var(--muted);font-size:12.5px;margin-top:6px;line-height:1.4}
+  .pill{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-family:'JetBrains Mono',monospace;font-size:10.5px;padding:4px 9px;border-radius:999px}
+  .pill.ok{background:var(--lime-dim);color:var(--lime-2)}
+  .pill.no{background:var(--red-dim);color:var(--red)}
+  .conn{display:flex;align-items:center;justify-content:center;color:var(--faint);font-size:16px;padding:0 8px}
+  .conn.brk{color:var(--red);position:relative}
+  .conn.brk .lbl{position:absolute;top:-16px;font-family:'JetBrains Mono',monospace;font-size:9px;background:var(--red-dim);color:var(--red);padding:2px 7px;border-radius:6px;white-space:nowrap}
+  @media(max-width:900px){.pipe{grid-template-columns:1fr}.conn{transform:rotate(90deg);padding:4px 0}.conn.brk .lbl{position:static;transform:rotate(-90deg);margin-left:6px}}
+  .note{margin-top:22px;background:var(--red-dim);border:1px solid rgba(255,99,99,.26);border-radius:14px;padding:16px 18px;color:#ffdada;font-size:14px;line-height:1.55}
+  .note b{color:#fff}
+
+  /* ---------- audit bento ---------- */
+  .audit{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:860px){.audit{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;transition:.25s}
+  .card:hover{border-color:var(--line-2)}
+  .card .ch{display:flex;align-items:center;gap:11px;margin-bottom:4px}
+  .card .ch .ic{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:var(--red-dim);border:1px solid rgba(255,99,99,.24)}
+  .card .ch .ic.a{background:var(--amber-dim);border-color:rgba(255,194,75,.24)}
+  .card .ch h3{font-size:17px;font-weight:600;letter-spacing:-.01em}
+  .card .ch .s{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--faint)}
+  .flist{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:13px}
+  .flist li{position:relative;padding-left:22px;font-size:13.8px;color:var(--muted);line-height:1.45}
+  .flist li b{color:var(--text);font-weight:600}
+  .flist li::before{content:"";position:absolute;left:0;top:6px;width:7px;height:7px;border-radius:2px;background:var(--red)}
+  .flist.amb li::before{background:var(--amber)}
+
+  /* ---------- before/after ---------- */
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:860px){.ba{grid-template-columns:1fr}}
+  .col{border-radius:18px;padding:24px;border:1px solid var(--line)}
+  .col.before{background:linear-gradient(180deg,rgba(255,99,99,.055),var(--panel))}
+  .col.after{position:relative;background:linear-gradient(180deg,rgba(215,255,62,.06),var(--panel));border-color:rgba(215,255,62,.3)}
+  .col .cap{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:15px}
+  .col.before .cap{color:var(--red)}
+  .col.after .cap{color:var(--lime-2)}
+  .col ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+  .col li{font-size:13.8px;line-height:1.45;padding-left:24px;position:relative;color:var(--muted)}
+  .col li b{color:var(--text);font-weight:600}
+  .col.before li::before{content:"×";position:absolute;left:0;top:-1px;color:var(--red);font-weight:700}
+  .col.after li::before{content:"✓";position:absolute;left:0;top:0;color:var(--lime-2);font-weight:700;font-size:12px}
+
+  /* ---------- blueprint ---------- */
+  .phases{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:860px){.phases{grid-template-columns:1fr}}
+  .phase{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;position:relative;overflow:hidden;transition:.25s}
+  .phase:hover{border-color:var(--line-2);transform:translateY(-2px)}
+  .phase::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--lime),transparent 70%)}
+  .phase .no{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--lime);letter-spacing:.08em}
+  .phase .dy{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--faint);margin-top:4px}
+  .phase h3{font-size:18px;font-weight:600;letter-spacing:-.01em;margin-top:12px}
+  .phase ul{list-style:none;margin-top:15px;display:flex;flex-direction:column;gap:11px}
+  .phase li{font-size:13.4px;color:var(--muted);line-height:1.45;padding-left:18px;position:relative}
+  .phase li b{color:var(--text);font-weight:600}
+  .phase li::before{content:"";position:absolute;left:0;top:6px;width:6px;height:6px;border-radius:50%;background:var(--lime)}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}
+  @media(max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}}
+  .kpi{background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .kpi .t{font-size:15px;font-weight:600;color:var(--lime-2);letter-spacing:-.01em}
+  .kpi .d{color:var(--muted);font-size:12.8px;margin-top:7px;line-height:1.4}
+
+  /* ---------- CTA ---------- */
+  .cta{background:radial-gradient(620px 300px at 88% 120%,rgba(215,255,62,.1),transparent 60%)}
+  .cta-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:30px;align-items:center}
+  @media(max-width:820px){.cta-grid{grid-template-columns:1fr;gap:22px}}
+  .cta h2{font-size:clamp(22px,2.8vw,30px);font-weight:700;letter-spacing:-.03em;line-height:1.08;margin-top:14px}
+  .cta p{color:var(--muted);margin-top:14px;font-size:14.5px;line-height:1.6;max-width:58ch}
+  .cta p b{color:var(--text)}
+  .offer{background:var(--panel);border:1px solid var(--line-2);border-radius:18px;padding:24px;position:relative;overflow:hidden}
+  .offer::before{content:"";position:absolute;inset:0;border-radius:18px;padding:1px;background:linear-gradient(150deg,rgba(215,255,62,.5),transparent 45%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+  .offer .lab{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime-2)}
+  .offer .big{font-size:19px;font-weight:600;letter-spacing:-.01em;margin-top:10px;line-height:1.25}
+  .offer ul{list-style:none;margin-top:15px;display:flex;flex-direction:column;gap:9px}
+  .offer li{font-size:13px;color:var(--muted);padding-left:20px;position:relative}
+  .offer li::before{content:"✓";position:absolute;left:0;color:var(--lime-2);font-weight:700}
+
+  footer{max-width:var(--frame);margin:0 auto;padding:26px var(--pad-x);position:relative;z-index:1;color:var(--faint);font-family:'JetBrains Mono',monospace;font-size:11.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer b{color:var(--muted);font-weight:500}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+  .reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<nav>
+  <div class="nav-in">
+    <div class="brand"><span class="dot"></span>Casual Creatives <span class="div">/</span> <span class="tag">meta-ads-audit</span></div>
+    <div class="nav-meta">prepared by <b>Usman</b> · aug 2026</div>
+  </div>
+</nav>
+
+<main class="frame">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-l">
+        <span class="eyebrow">Tracking audit &amp; 90-day blueprint</span>
+        <h1>Meta can't see a single <em>lead</em> you pay for.</h1>
+        <p class="sub">Your ads send people to a demo form Meta never tracks. <b>No Pixel or Conversions API runs on your site</b>, the booking sits on an <b>untracked Typeform</b>, and your last burst spread <b>15+ near-identical ads</b>. Here is exactly what's broken, and the 90-day plan to fix it.</p>
+      </div>
+      <div class="bento">
+        <div class="cell"><div class="n red">0</div><div class="l">Meta Pixels firing on the site</div></div>
+        <div class="cell"><div class="n red">100%</div><div class="l">of demo bookings land off-site, untracked</div></div>
+        <div class="cell"><div class="n amb">15+</div><div class="l">near-duplicate ads in the last burst</div></div>
+        <div class="cell"><div class="n amb">&lt;100</div><div class="l">impressions on several of those ads</div></div>
+        <div class="cap"><span class="g"></span>verified from public data, no account access</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE LEAK -->
+  <section>
+    <div class="reveal">
+      <div class="sec-head">
+        <span class="idx">01</span>
+        <div><h2>Where the signal dies in your funnel</h2>
+        <p class="lead">Every dollar buys a click. The moment a prospect moves toward booking, Meta goes blind, so it optimises for clicks it can measure instead of the demos you actually want.</p></div>
+      </div>
+      <div class="pipe">
+        <div class="stg"><div class="k">Step 1</div><div class="t">Meta ad</div><div class="d">Prospect sees the ad and clicks.</div><span class="pill ok">✓ click tracked</span></div>
+        <div class="conn">→</div>
+        <div class="stg bad"><div class="k">Step 2</div><div class="t">casualcreatives.com</div><div class="d">Webflow site. No Pixel, CAPI or GA4.</div><span class="pill no">✕ no pixel</span></div>
+        <div class="conn">→</div>
+        <div class="stg bad"><div class="k">Step 3</div><div class="t">Typeform demo</div><div class="d">"Book a demo" redirects off-site.</div><span class="pill no">✕ no pixel</span></div>
+        <div class="conn brk"><span class="lbl">signal lost</span>→</div>
+        <div class="stg bad"><div class="k">Step 4</div><div class="t">Lead booked</div><div class="d">A real lead is created, Meta never hears it.</div><span class="pill no">✕ not reported</span></div>
+      </div>
+      <div class="note"><b>Result:</b> Meta optimises toward clicks and landing-page views, never the booked demo. You cannot see which campaign, audience or creative produces real leads. That is the "we don't know where our leads come from" problem, and no budget fixes it until the signal is reconnected.</div>
+    </div>
+  </section>
+
+  <!-- AUDIT -->
+  <section>
+    <div class="reveal">
+      <div class="sec-head">
+        <span class="idx">02</span>
+        <div><h2>What we found, with no account access</h2>
+        <p class="lead">Verified from public sources only: your live site's code and network calls, plus the Meta Ad Library. With account access this becomes a full Events Manager and campaign audit in 48 hours.</p></div>
+      </div>
+      <div class="audit">
+        <div class="card">
+          <div class="ch"><div class="ic">⚠</div><div><h3>Tracking &amp; attribution</h3><div class="s">source: site code + network</div></div></div>
+          <ul class="flist">
+            <li><b>No Meta Pixel or Conversions API</b> anywhere on casualcreatives.com, confirmed in page source and live network requests.</li>
+            <li>The "Book a demo" CTA <b>redirects to Typeform</b> (two separate forms) which also carries <b>no Pixel</b>, so the Lead event never fires.</li>
+            <li><b>No GA4, GTM or server-side layer</b>, so there is no first-party capture and no way to cross-check Meta's numbers.</li>
+            <li>No sign of <b>domain verification or Aggregated Event Measurement</b>, so post-iOS14 signal loss goes unmanaged.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="ch"><div class="ic a">⚠</div><div><h3>Account &amp; campaigns</h3><div class="s">source: meta ad library</div></div></div>
+          <ul class="flist amb">
+            <li><b>No ads are live right now</b>; the last recorded activity was November 2025, so paid momentum has stalled.</li>
+            <li>The Jul to Aug 2025 burst ran <b>15+ ads with identical copy</b>, fragmenting budget so the algorithm never optimised out of learning.</li>
+            <li>Several of those ads show <b>under 100 impressions</b>, a clear sign of weak delivery and diluted spend.</li>
+            <li><b>Two ads were flagged</b> by Meta for running without a required disclaimer, a policy gap worth closing.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIX -->
+  <section>
+    <div class="reveal">
+      <div class="sec-head">
+        <span class="idx">03</span>
+        <div><h2>From blind clicks to tracked, attributable leads</h2>
+        <p class="lead">A browser Pixel alone won't survive an off-site Typeform and today's privacy limits. The fix is a browser plus server (CAPI) setup with event deduplication, so the booked-demo signal reaches Meta reliably.</p></div>
+      </div>
+      <div class="ba">
+        <div class="col before">
+          <div class="cap">Before, today</div>
+          <ul>
+            <li>Meta optimises on <b>clicks and page views</b> only</li>
+            <li>Booked demos are <b>invisible</b> to campaigns</li>
+            <li><b>No audiences</b> built from real intent data</li>
+            <li>Spend spread across <b>duplicate ads</b>, sub-100 impressions</li>
+            <li><b>No answer</b> to "where do our leads come from?"</li>
+          </ul>
+        </div>
+        <div class="col after">
+          <div class="cap">After, the build</div>
+          <ul>
+            <li><b>Pixel plus Conversions API</b> with event deduplication</li>
+            <li><b>Lead event fires</b> on Typeform completion</li>
+            <li><b>Domain verified</b> and Aggregated Events prioritised</li>
+            <li><b>Custom and Lookalike audiences</b> from your list, site and bookers</li>
+            <li><b>Campaign-level attribution</b> with clear cost per demo</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLUEPRINT -->
+  <section>
+    <div class="reveal">
+      <div class="sec-head">
+        <span class="idx">04</span>
+        <div><h2>Your 90-day turnaround</h2>
+        <p class="lead">Cleanup first, then a tracking-true structure, then scale. You keep creating in-house while I own the technical, targeting and campaign engine.</p></div>
+      </div>
+      <div class="phases">
+        <div class="phase">
+          <div class="no">Phase 01</div><div class="dy">Days 1 to 14 · Foundation</div>
+          <h3>Clean up &amp; reconnect</h3>
+          <ul>
+            <li><b>Restructure the account</b>: archive duplicates, consistent naming, one clear hierarchy.</li>
+            <li><b>Install Pixel and CAPI</b>, verify the domain, configure the 8 priority events with deduplication.</li>
+            <li><b>Fire the Lead event</b> on Typeform completion so bookings report back to Meta.</li>
+          </ul>
+        </div>
+        <div class="phase">
+          <div class="no">Phase 02</div><div class="dy">Days 15 to 45 · Structure</div>
+          <h3>Audiences &amp; targeting</h3>
+          <ul>
+            <li><b>Upload email lists</b> to build Custom Audiences of customers and past leads.</li>
+            <li><b>Build Lookalikes</b> from bookers, buyers and high-intent visitors.</li>
+            <li><b>Consolidate campaigns</b> into a clean test structure, retarget site and form drop-offs.</li>
+          </ul>
+        </div>
+        <div class="phase">
+          <div class="no">Phase 03</div><div class="dy">Days 46 to 90 · Scale</div>
+          <h3>Optimise &amp; grow</h3>
+          <ul>
+            <li><b>Optimise toward booked demos</b>, not clicks, and retire fatigued ads systematically.</li>
+            <li><b>Scale winners</b> with CPL and CPA guardrails plus structured creative rotation.</li>
+            <li><b>Weekly reporting</b> that answers, per channel, where every lead came from.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="t">95%+ events tracked</div><div class="d">Booked-demo Lead events reliably reported via Pixel plus CAPI.</div></div>
+        <div class="kpi"><div class="t">Clear cost per demo</div><div class="d">A true CPL and cost-per-demo you can trust and act on.</div></div>
+        <div class="kpi"><div class="t">Zero wasted duplicates</div><div class="d">Budget concentrated behind proven audiences and creatives.</div></div>
+        <div class="kpi"><div class="t">Full attribution</div><div class="d">Every lead traced to its campaign, audience and ad.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="reveal cta-grid">
+      <div>
+        <span class="eyebrow">Next step</span>
+        <h2>Give me access, and the full audit lands in 48 hours.</h2>
+        <p>This blueprint was built <b>before</b> touching your account. With access to Business Manager and Events Manager I'll turn it into a complete, itemised audit and start reconnecting your tracking straight away. <b>You keep the creative in-house; I run the technical, targeting and campaign side</b>, first to clean it up, then on an ongoing basis.</p>
+      </div>
+      <div class="offer">
+        <div class="lab">Free audit offer</div>
+        <div class="big">Full Meta account &amp; tracking audit within 48 hours of access</div>
+        <ul>
+          <li>Events Manager health &amp; deduplication check</li>
+          <li>Campaign structure &amp; wasted-spend review</li>
+          <li>Audience &amp; Lookalike opportunity map</li>
+          <li>Prioritised fix list, no obligation</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div>prepared for <b>Casual Creatives</b> by <b>Usman</b> · meta ads media buyer</div>
+  <div>public sources only: website code &amp; meta ad library · no account access used</div>
+</footer>
+
+<script>
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
